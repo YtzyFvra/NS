@@ -40,6 +40,8 @@ python -m ns.train --out-dir .\out-ns-proxy --steps 4000
 python -m ns.check .\out-ns-proxy
 ```
 
+The checker first validates the manifest fields a runtime must check when loading a package (`format_version`, `kind`, `layer_sizes`, `weight_layout`, `dtype`, `inputs`, `outputs`, `encoding`, `activation`, `output_postprocess`, `test_vectors`) and the weights file length, then recomputes the test vectors on the CPU. It fails if a required field is missing, if `format_version` is not supported, or if the weights length does not match `layer_sizes`. Exit code `0` means success, `1` means a validation or test-vector failure. See [docs/package-format.md](docs/package-format.md#fields-a-runtime-must-validate).
+
 ## CPU tests
 
 ```bat
