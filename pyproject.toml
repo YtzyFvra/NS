@@ -1,0 +1,15 @@
+[project]
+name = "ns-dev"
+version = "0.1.0"
+description = "Neural shading package format and developer training path"
+readme = "README.md"
+license = { text = "GPL-3.0-only" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+ns-train-proxy = "ns.train:main"
+ns-check-package = "ns.check:main"
+
+[tool.setuptools.packages.find]
+include = ["ns*"]
